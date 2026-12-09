@@ -1,4 +1,6 @@
-class Person:
+from abc import ABC, abstractmethod
+
+class Person(ABC):
     def __init__(self, name, age):
         self.name = name
         self.__age = age
@@ -15,6 +17,10 @@ class Person:
         if value < 0:
             raise ValueError("Age cannot be negative.")
         self.__age = value
+
+    @abstractmethod
+    def role(self):
+        pass
 
 class Student(Person):
     def __init__(self, name, age):
@@ -37,12 +43,9 @@ class Teacher(Person):
     def role(self):
         return f'{self.name} is a teacher'
 
-person1 = Person("Lina", 20)
+
 student1 = Student("Lina", 20)
 teacher1 = Teacher("Mona", 30)
-
-print(person1.get_info()) # For the person class
-print(f'Age: {person1.age}\n') 
 
 #It is better because it encapsulates the attribute age, and is only accessed via the getter method. Which is detected by the computer and is then printed without issue.
 
