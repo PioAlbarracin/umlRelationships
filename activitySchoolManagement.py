@@ -54,10 +54,21 @@ class Principal(Person):
     def manage_school(self):
         return f'{self.name} is managing the school'
 
+class GuidanceCounselor(Person):
+
+    def __init__(self, name, age):
+        super().__init__(name, age)
+
+    def role(self):
+        return f'{self.name} is a guidance counselor'
+
+    def assist_student(self):
+        return f'{self.name} is assisting students'
 
 student1 = Student("Lina", 20)
 teacher1 = Teacher("Mona", 30)
 principal1 = Principal("Mr. X", 55)
+guidancecounselor1 = GuidanceCounselor("Mr. Guy Dans C. Ounsel Ore", 45)
 
 #It is better because it encapsulates the attribute age, and is only accessed via the getter method. Which is detected by the computer and is then printed without issue.
 
@@ -78,3 +89,8 @@ print(f'Age: {principal1.age}')
 print(principal1.manage_school())
 print(principal1.role())
 print('\n')
+
+print(guidancecounselor1.get_info())
+print(f'Age: {guidancecounselor1.age}')
+print(guidancecounselor1.assist_student())
+print(guidancecounselor1.role())
