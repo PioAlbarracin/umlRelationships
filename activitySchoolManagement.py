@@ -23,6 +23,9 @@ class Student(Person):
     def study(self):
         return f"{self.name} is studying."
 
+    def role(self):
+        return f'{self.name} is a student'
+
 class Teacher(Person):
 
     def __init__(self, name, age):
@@ -30,6 +33,9 @@ class Teacher(Person):
 
     def teach(self):
         return f"{self.name} is teaching."
+
+    def role(self):
+        return f'{self.name} is a teacher'
 
 person1 = Person("Lina", 20)
 student1 = Student("Lina", 20)
@@ -43,8 +49,11 @@ print(f'Age: {person1.age}\n')
 print(student1.get_info()) # For the student class
 print(f'Age: {student1.age}')
 print(student1.study())
+print(student1.role())
 print("\n")
 
 print(teacher1.get_info()) # For the teacher class
 print(f'Age: {teacher1.age}')
 print(teacher1.teach())
+print(student1.role())
+print('\n')
