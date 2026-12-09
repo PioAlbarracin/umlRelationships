@@ -72,25 +72,20 @@ guidancecounselor1 = GuidanceCounselor("Mr. Guy Dans C. Ounsel Ore", 45)
 
 #It is better because it encapsulates the attribute age, and is only accessed via the getter method. Which is detected by the computer and is then printed without issue.
 
-print(student1.get_info()) # For the student class
-print(f'Age: {student1.age}')
-print(student1.study())
-print(student1.role())
-print("\n")
+people = [student1, teacher1, principal1, guidancecounselor1] # Including the guidance counselor, even if it is not required.
 
-print(teacher1.get_info()) # For the teacher class
-print(f'Age: {teacher1.age}')
-print(teacher1.teach())
-print(student1.role())
-print('\n')
+for person in people:
+    print(person.get_info())
+    print(f'Age: {person.age}')
 
-print(principal1.get_info())
-print(f'Age: {principal1.age}')
-print(principal1.manage_school())
-print(principal1.role())
-print('\n')
+    if isinstance(person, Student):
+        print(person.study())
+    elif isinstance(person, Teacher):
+        print(person.teach())
+    elif isinstance(person, Principal):
+        print(person.manage_school())
+    elif isinstance(person, GuidanceCounselor):
+        print(person.assist_student())
 
-print(guidancecounselor1.get_info())
-print(f'Age: {guidancecounselor1.age}')
-print(guidancecounselor1.assist_student())
-print(guidancecounselor1.role())
+    print(person.role()) # calls the role method for all
+    print()  # Blank line between people
